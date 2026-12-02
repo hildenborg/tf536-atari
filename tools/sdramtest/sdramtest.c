@@ -81,6 +81,14 @@ static sup_ret_t sup_cookies(void)
     return tf53;
 }
 
+/* The end of the OS's fast RAM (ramtop), or 0 if it has none. */
+static sup_ret_t sup_ramtop(void)
+{
+    if (*(volatile unsigned long *)0x5A8UL != 0x1357BD13UL)   /* ramvalid */
+        return 0;
+    return (long)*(volatile unsigned long *)0x5A4UL;
+}
+
 /* Read the word at g_addr; -1 on a bus error. VBR is used only when the _CPU
  * cookie says 68010+, so this is safe on a plain 68000 too. */
 static sup_ret_t sup_probe_word(void)
@@ -360,6 +368,7 @@ int main(void)
 {
     unsigned long old_cacr;
     long total = 0, free_alt;
+    unsigned long top, lim;
     void *block = NULL, *old_ssp;
     int done;
 
@@ -392,6 +401,24 @@ int main(void)
             }
             g_base = ((unsigned long)block + 3) & ~3UL;
             g_end = ((unsigned long)block + free_alt) & ~3UL;
+            top = (unsigned long)Supexec(sup_ramtop);
+            if (top > RAM_BASE + RAM_SIZE || g_end > RAM_BASE + RAM_SIZE)
+                printf("WARNING: the OS's fast RAM goes past the SDRAM, up to\r\n"
+                       "$%08lX. Above $0500FFFF the TF536 passes accesses to\r\n"
+                       "the motherboard (ST-RAM), so the OS can overwrite itself.\r\n",
+                       (top > g_end ? top : g_end) - 1);
+            /* never test outside the SDRAM, nor the shadow copy */
+            lim = ((unsigned long)ctrl & CTRL_EN) ? 0x04F80000UL
+                                                  : RAM_BASE + RAM_SIZE;
+            if (g_end > lim)
+                g_end = lim;
+            if (g_base < RAM_BASE || g_base + BLOCK > g_end) {
+                printf("No free SDRAM to test ($%08lX-$%08lX free).\r\n",
+                       (unsigned long)block,
+                       (unsigned long)block + free_alt - 1);
+                done = -1;
+                goto out;
+            }
             printf("The OS uses the SDRAM as Alt-RAM: testing its free\r\n"
                    "%ld KB, $%08lX-$%08lX.\r\n",
                    (long)((g_end - g_base) / 1024), g_base, g_end - 1);

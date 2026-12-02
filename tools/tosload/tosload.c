@@ -352,6 +352,27 @@ static int altram_registered(void)
            peek_long(0x5A4UL) > ALTRAM_BASE;
 }
 
+/*
+ * Could the shadow's SDRAM ($04F80000-$04FFFFFF) be in the OS's memory pool?
+ * Only then would copying into it overwrite memory the OS has handed out.
+ * An OS that keeps ramtop (TOS 3+, EmuTOS) says where its TT-RAM ends; the
+ * TF536 EmuTOS stops at $04F80000. TOSLOAD's own Alt-RAM stops there too.
+ * Other Alt-RAM under an older TOS is of unknown extent, so it counts.
+ */
+static int shadow_in_pool(void)
+{
+    unsigned long os = peek_long(peek_long(0x4F2UL) + 8);  /* ROM header */
+
+    if ((peek_long(os) & 0xFFFFUL) >= 0x0300UL ||
+        peek_long(os + 0x2C) == OS_MAGIC_ETOS)
+        return peek_long(0x5A8UL) == RAMVALID_MAGIC &&
+               peek_long(0x5A4UL) > SHADOW_ALIAS;
+
+    if (get_cookie(COOKIE_ALTRAM, NULL))
+        return 0;
+    return (long)Mxalloc(-1L, 1) > 0;
+}
+
 static int overlaps_shadow(unsigned long start, unsigned long len)
 {
     return start < SHADOW_ALIAS + SHADOW_MAX && start + len > SHADOW_ALIAS;
@@ -469,8 +490,9 @@ static int load_and_boot(const char *path, int fallback)
 
     /* The copy would overwrite memory the OS has handed out, and we return
      * to this OS if loading fails. */
-    if (altram_registered()) {
-        printf("TOSLOAD: Alt-RAM already registered; run TOSLOAD first\r\n");
+    if (shadow_in_pool()) {
+        printf("TOSLOAD: the OS's Alt-RAM covers $%08lX-$%08lX\r\n",
+               SHADOW_ALIAS, SHADOW_ALIAS + SHADOW_MAX - 1);
         Fclose((short)fh);
         return 1;
     }
@@ -563,8 +585,9 @@ static int shadow_rom(void)
 
     /* We keep running this TOS, and $04F80000 up is about to bus error, so
      * it must not already be in the OS's memory pool. */
-    if (altram_registered()) {
-        printf("TOSLOAD: Alt-RAM already registered; run TOSLOAD first\r\n");
+    if (shadow_in_pool()) {
+        printf("TOSLOAD: the OS's Alt-RAM covers $%08lX-$%08lX\r\n",
+               SHADOW_ALIAS, SHADOW_ALIAS + SHADOW_MAX - 1);
         return 1;
     }
 

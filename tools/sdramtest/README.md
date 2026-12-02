@@ -32,7 +32,11 @@ EmuTOS finds the SDRAM at boot as fast RAM (it calls it TT-RAM) and uses it.
 TOSLOAD adds it with `Maddalt` too. In both cases SDRAMTEST tests only the
 largest free block, which it claims with `Mxalloc` and gives back at the end;
 it prints the range. Run it straight after booting, so that almost all of the
-SDRAM is free. With a TOS that does not use the SDRAM, all 64 MB are tested.
+SDRAM is free. It never tests outside `$01000000`-`$04FFFFFF` (or above
+`$04F80000` with the shadow on), whatever the OS has. If the OS's fast RAM goes
+past `$05000000` it warns: that memory is the control register and, above
+`$0500FFFF`, ST-RAM seen again through the motherboard, so the OS can overwrite
+itself. An EmuTOS that probes for TT-RAM finds that much on the TF536. With a TOS that does not use the SDRAM, all 64 MB are tested.
 It refuses to run while the ROM shadow is on without the OS knowing the SDRAM,
 since the copy of the OS is then in the top 512 KB.
 
