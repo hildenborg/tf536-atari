@@ -589,7 +589,36 @@ static int shadow_rom(void)
 
 /* ---- main --------------------------------------------------------------- */
 
+static sup_ret_t sup_hz200(void)
+{
+    return (long)*(volatile unsigned long *)0x4BAUL; /* _hz_200 */
+}
+
+/* Keep the messages on screen for up to 3 s, or until a key: started from
+ * the desktop, they are otherwise gone before they can be read. */
+static void pause_for_reading(void)
+{
+    unsigned long t0 = (unsigned long)Supexec(sup_hz200);
+
+    while ((unsigned long)Supexec(sup_hz200) - t0 < 600UL) {
+        if (Cconis()) {
+            (void)Cnecin();
+            break;
+        }
+    }
+}
+
+static int run(int argc, char **argv);
+
 int main(int argc, char **argv)
+{
+    int r = run(argc, argv);
+
+    pause_for_reading();
+    return r;
+}
+
+static int run(int argc, char **argv)
 {
     const char *path = (argc > 1) ? argv[1] : "\\EMUTOS.IMG";
     unsigned long cpu = 0;

@@ -1,5 +1,7 @@
 # Measurements
 
+Probe layouts and the capture command are in [PROBES.md](PROBES.md).
+
 ## berr1.sr: BERR release on a plain STE (2026-11-26)
 
 STE without the TF536, BERRTEST.PRG reading `$FFFA40`. Kingst LA2016 with

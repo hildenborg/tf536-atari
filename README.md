@@ -18,6 +18,7 @@ behaviour of the existing firmware. It has been reviewed by Mikael Hildenborg.
 | `sim/abel2v.py` | Converts a fitter report to a gate model for `run.sh gate` |
 | `tools/jtag/` | Programming scripts |
 | `tools/berrtest/` | BERRTEST.PRG, which makes bus errors for measuring BERR timing; see its README |
+| `tools/sdramtest/` | SDRAMTEST.PRG, the SDRAM test of step 3 of section 13.2; see its README |
 | `tools/tosload/` | TOSLOAD.PRG, which loads a TOS image into the ROM shadow and registers the Alt-RAM. Usage is at the top of `tosload.c`; `make` builds it with an Atari cross-compiler |
 
 ## Programming
