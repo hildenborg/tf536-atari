@@ -157,6 +157,60 @@ Uses:
   full-speed variant and 900 ns in the standard firmware.
 - **IORDY:** check that DSACK1 waits while IDEWAIT is low.
 
+## E: ACSI command bytes (Atari-Link)
+
+Probes the ACSI bus at the Atari-Link's Pico, which shows exactly what the
+Pico sees after its level buffers. The Pico's legs are 2.54 mm apart, so hook
+clips are safe here. Header pins are the standard Raspberry Pico pinout;
+GPIO numbers are from `atari-link/firmware/src/acsi/acsi.cpp`. The Pico's
+ground pins are 3, 8, 13, 18, 23, 28, 33 and 38.
+
+Channels 5 and 6 stay on RW30 and AS30, so the data lines are split around
+them.
+
+| Ch | Name | Where | Notes |
+|---|---|---|---|
+| 0 | D0 | Pico GPIO 4, pin 6 | ACSI data |
+| 1 | D1 | Pico GPIO 5, pin 7 | |
+| 2 | D2 | Pico GPIO 6, pin 9 | |
+| 3 | D3 | Pico GPIO 7, pin 10 | |
+| 4 | D4 | Pico GPIO 8, pin 11 | |
+| 5 | RW30 | CPLD 80 | |
+| 6 | AS30 | CPLD 86 | |
+| 7 | D5 | Pico GPIO 9, pin 12 | |
+| 8 | D6 | Pico GPIO 10, pin 14 | |
+| 9 | D7 | Pico GPIO 11, pin 15 | |
+| 10 | CS | Pico GPIO 13, pin 17 | ACSI chip select, active low |
+| 11 | A1 | Pico GPIO 14, pin 19 | Low for the first command byte |
+| 12 | IRQ | Pico GPIO 21, pin 27 | Atari-Link's side of its IRQ buffer |
+| 13 | LDS | CPLD 75 | The DMA chip is on D0-D7, so writes to it use LDS |
+| 14 | AS | CPLD 77 | |
+| 15 | CLK8 | CPLD 66 | |
+
+    -C CH0=D0,CH1=D1,CH2=D2,CH3=D3,CH4=D4,CH5=RW30,CH6=AS30,CH7=D5,CH8=D6,CH9=D7,CH10=CS,CH11=A1,CH12=IRQ,CH13=LDS,CH14=AS,CH15=CLK8
+
+How the Atari-Link reads a command: it waits for CS to fall, checks A1, and
+reads D0-D7 about 20 ns later (PIO `wait 0 PIN ACSI_CS` then `in PINS, 8`).
+It then pulls IRQ low to ask for the next byte and waits for CS to go high
+and fall again. It does not look at the ACSI R/W line.
+
+Uses:
+
+- **First command at boot:** trigger `CS=f`, start the capture, then switch
+  on or reset the ST. EmuTOS's first command goes to unit 0, so the first
+  byte's top three bits are 000. Check:
+  - Is D0-D7 stable when CS falls and for 30 ns after?
+  - Is A1 low for the first byte and high for the rest?
+  - Does IRQ go low after each byte? If it answers the first byte but not
+    the later ones, the data is suspect. If it never answers, suspect CS, A1
+    or the Atari-Link itself.
+- **CS against the socket cycle:** LDS and AS show which motherboard write
+  produced each CS, and CLK8 shows its phase. Measure the time from LDS
+  falling to CS falling, and from CS rising to LDS rising.
+- **With and without the card:** the same capture with the original 68000
+  (channels 5, 6 and 13-15 moved to the 68000 socket's R/W, AS, LDS and CLK)
+  gives the reference timing to compare against.
+
 ## Capture command
 
 Add the `-C` line of the layout in use:
