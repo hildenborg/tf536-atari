@@ -32,7 +32,9 @@
  * EmuTOS. The reset button or a power cycle returns to the real TOS.
  *
  * Only image files linked for $E00000 work (256KB or 512KB). The 192KB images
- * are linked for $FC0000 and are rejected.
+ * are linked for $FC0000 and are rejected. Atari's own TOS images for
+ * $E00000, such as TOS 2.06, load the same way: name one on the command line
+ * or save it as \EMUTOS.IMG.
  *
  * Build: run make. It uses m68k-atari-mint-gcc + MiNTLib if that is on
  * PATH, otherwise m68k-atari-elf-gcc + libtos from ~/toolchain/m68k-atari-elf
@@ -52,6 +54,12 @@ typedef int sup_ret_t;
 #include <mint/basepage.h>
 typedef long sup_ret_t;
 #endif
+
+/* Stack and heap left to the program after startup. Without this the
+ * m68k-atari-elf startup code keeps the whole TPA, which is all of the free
+ * ST-RAM, and the Mxalloc() for the ST-RAM load buffer fails. MiNTLib's
+ * startup reads the same variable. */
+long _stksize = 65536L;
 
 /* ---- hardware ---------------------------------------------------------- */
 
@@ -285,10 +293,25 @@ static sup_ret_t sup_boot(void)
     MEMVAL3 = 0;
 
     /* Same entry as a hardware reset: SSP and PC from $0 and $4, which now
-     * come from the shadow copy. VBR back to 0, caches already off. */
+     * come from the shadow copy. VBR back to 0, caches already off.
+     *
+     * The PMMU goes off too (TT0, TT1, then TC), as a reset would leave it.
+     * EmuTOS on a 68030 keeps its translation tables in low ST-RAM. Atari
+     * TOS 2.06 never touches the PMMU, so it would clear those tables while
+     * they are still in use. EmuTOS's tables map ST-RAM 1:1, so this code
+     * and its stack stay where they are. On a 68EC030 PMOVE to TC is a
+     * line-F exception, which lands at 1: as well. */
     __asm__ volatile (
         "moveq   #0,%%d0\n\t"
         MOVEC_D0_VBR "\n\t"
+        "lea     1f(%%pc),%%a0\n\t"
+        "move.l  %%a0,0x2c.w\n\t"
+        "clr.l   -(%%sp)\n\t"
+        "movea.l %%sp,%%a0\n\t"
+        ".long   0xf0100800\n\t"    /* pmove (a0),tt0 */
+        ".long   0xf0100c00\n\t"    /* pmove (a0),tt1 */
+        ".long   0xf0104000\n"      /* pmove (a0),tc  */
+        "1:\n\t"
         "suba.l  %%a1,%%a1\n\t"
         "move.l  (%%a1),%%sp\n\t"
         "move.l  4(%%a1),%%a0\n\t"
