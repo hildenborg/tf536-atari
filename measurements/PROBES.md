@@ -211,6 +211,65 @@ Uses:
   (channels 5, 6 and 13-15 moved to the 68000 socket's R/W, AS, LDS and CLK)
   gives the reference timing to compare against.
 
+## F: DMA chip select (FCS) and the 68030 address
+
+Shows what the DMA chip sees around a register write: its chip select from
+the GSTMCU (FCS), the bus R/W and A1 at its own pins, and its ACSI chip
+select output (HDCS). Four 68030 address lines show whether the address stays
+at `$FF8604` after the socket cycle ends. Layout E showed a second ACSI chip
+select starting on the next CLK8 rising edge after AS rises; this layout is
+to find out why.
+
+The DMA chip is the 40-pin DIP C025913 (C025913-38 in this STE). Its legs
+are 2.54 mm apart, so hook clips are safe. Check pin 1 (the notch) before
+clipping. Its pinout is the ST one, from the Concise Atari ST 68000
+Programmer's Reference Guide and DOIT_ST 8.1; both sources agree on every
+pin used here. The GSTMCU's FCS output is pin 136, but that chip is a
+fine-pitch QFP, so FCS is probed at the DMA chip end instead. Address lines
+are probed at the CPLD (A1-A23 of the 68030 run straight to the 68000
+socket).
+
+| Ch | Name | Where | Notes |
+|---|---|---|---|
+| 0 | FCS | DMA pin 3 | DMA register select from the GSTMCU, active low |
+| 1 | HDCS | DMA pin 24 | ACSI chip select out, active low |
+| 2 | A1 | DMA pin 2 | Bus A1 at the DMA chip |
+| 3 | RW | DMA pin 1 | Bus R/W at the DMA chip |
+| 4 | CLK8 | DMA pin 39 | The DMA chip's 8 MHz clock |
+| 5 | RW30 | CPLD 80 | |
+| 6 | AS30 | CPLD 86 | |
+| 7 | AS | CPLD 77 | Socket AS |
+| 8 | LDS | CPLD 75 | Socket LDS; falls one CLK8 period after AS on writes |
+| 9 | IRQ | Pico GPIO 21, pin 27 | Atari-Link's acknowledge |
+| 10 | A2 | CPLD 139 | `$FF8604`: A2 = 1 |
+| 11 | A9 | CPLD 132 | `$FF8604`: A9 = 1 |
+| 12 | A15 | CPLD 125 | `$FF8604`: A15 = 1 |
+| 13 | A23 | CPLD 115 | `$FF8604`: A23 = 1 |
+| 14 | DTACK | CPLD 60 | End of the socket cycle |
+| 15 | CRW | DMA pin 25 | CR/W: direction of the DMA chip's own access (high = read) |
+
+    -C CH0=FCS,CH1=HDCS,CH2=A1,CH3=RW,CH4=CLK8,CH5=RW30,CH6=AS30,CH7=AS,CH8=LDS,CH9=IRQ,CH10=A2,CH11=A9,CH12=A15,CH13=A23,CH14=DTACK,CH15=CRW
+
+Ground: at least one lead at the DMA chip (pin 20 or 28), one near the CPLD
+and one at the Pico.
+
+Uses:
+
+- **The second ACSI chip select:** load the diagnostic EmuTOS with the
+  countdown before the ACSI scan, arm during the countdown with trigger
+  `HDCS=f`. Floppy activity makes glitch bursts on every channel, so do not
+  arm before the floppy has been probed. Check:
+  - Does FCS rise when AS rises, or does it stay low (or fall again) when the
+    second HDCS starts? If FCS stays low, the GSTMCU still decodes the DMA
+    chip from the address. Compare with A2, A9, A15 and A23: do they keep
+    `$FF8604` after AS rises?
+  - If FCS is high during the second HDCS, the DMA chip makes it on its
+    own. Check RW and CRW then: is the second access a read?
+  - Where the CLK8 edges fall, compared with AS rising and FCS rising.
+- **Reference:** the same capture with the original 68000. Only channels 5
+  and 6 (and the address lines, which can move to the 68000's pins) depend on
+  the card.
+
 ## Capture command
 
 Add the `-C` line of the layout in use:

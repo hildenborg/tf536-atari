@@ -33,3 +33,39 @@ in the clock, half a clock before that edge, which gives the 70-80 ns. A 68030
 negates AS at any point in the CLK8 cycle, so the release can come up to about
 one CLK8 period plus 45 ns, about 170 ns, after AS. The full-speed variant
 holds BR30 until BERR is high (section 16 of the specification).
+
+## E-std1-acsidbg.sr: ACSI command bytes with the card (2026-12-04)
+
+STE with the TF536 and standard firmware phase 1, Atari-Link on the ACSI port.
+A diagnostic EmuTOS (loaded with TOSLOAD) counted down 60 s after probing the
+floppy, and the capture was armed during the countdown. Floppy activity makes
+bursts of 5-15 ns glitches on every channel, which fired the trigger in earlier
+tries. Layout E of [PROBES.md](PROBES.md), 200 MHz, threshold 1.4 V, trigger
+CS falling, 50 ms. The AS and LDS leads were swapped in this capture: the
+channel named LDS is AS, and the one named AS is LDS.
+
+The first command is a read of sector 0 on unit 0. Each byte written to the DMA
+chip gives a correct ACSI chip select: about 250 ns, starting 400 ns after AS
+falls, with the right data (byte 0 = `08` with A1 low, later bytes with A1
+high). The Atari-Link acknowledges each one with IRQ.
+
+Every write is then followed by a second chip select, with no socket cycle
+under way:
+
+| Real CS (us) | Second CS (us) | Length of the second (ns) |
+|---|---|---|
+| 2359.490 | 2359.985 | 250 |
+| 2376.195 | 2376.695 | 85 |
+| 2390.655 | 2391.155 | 80 |
+| 2405.120 | 2405.620 | 75 |
+
+- The second chip select starts on the first CLK8 rising edge after AS rises,
+  70-75 ns after AS and 30-35 ns after that edge.
+- AS falls 5-10 ns after a CLK8 rising edge and rises 15-25 ns after a falling
+  edge. That is the same phase as a 68000 (see berr1.sr).
+- A1 keeps its value until the next socket cycle.
+
+The Atari-Link counts six chip selects (three real, three extra) as a complete
+6-byte command, so it does not answer the fourth real byte. This matches the
+diagnostic log, where every command stops at byte 3 without an IRQ. Layout F
+probes the DMA chip's FCS input to find where the extra select comes from.
