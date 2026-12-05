@@ -48,7 +48,7 @@ wire clk = CLK100M;
 reg as1 = 1, as2 = 1, as3 = 1, as4 = 1;      // AS30; as3 high + as2 low = new cycle
 reg ds1 = 1, ds2 = 1;
 reg rst1 = 0, rst2 = 0;
-reg dt1 = 1, dt2 = 1, vp1 = 1, vp2 = 1;
+reg vp1 = 1, vp2 = 1;
 reg ba1 = 1, ba2 = 1;
 reg bg1 = 1, bg2 = 1, bg3 = 1;
 reg cq1 = 1, cq2 = 1;
@@ -57,7 +57,6 @@ always @(posedge clk) begin
     as1 <= AS30;    as2 <= as1;   as3 <= as2;   as4 <= as3;
     ds1 <= DS30;    ds2 <= ds1;
     rst1 <= RESET;  rst2 <= rst1;
-    dt1 <= DTACK;   dt2 <= dt1;
     vp1 <= VPA;     vp2 <= vp1;
     ba1 <= BGACK;   ba2 <= ba1;
     bg1 <= BG30;    bg2 <= bg1;   bg3 <= bg2;
@@ -180,7 +179,13 @@ always @(posedge clk) begin
 end
 assign E    = e2;
 assign AVEC = ~m_avec;
-wire m_done = mfall & m_s4 & (~dt2 | (vma & (ec == 8)));
+// DTACK is taken straight from the pin at mfall, 10 ns before the socket
+// clock falls, as the 68000 takes it at the fall (setup 20 ns). For the DMA
+// chip the STE asserts it only 20-25 ns before the fall; with a synchroniser
+// the cycle ran one clock long and the DMA chip made a second ACSI chip
+// select. A metastable sample is harmless: it is only used at the next mfall
+// or by the CPU, which synchronises DSACK itself.
+wire m_done = mfall & m_s4 & (~DTACK | (vma & (ec == 8)));
 
 // --------------------------------------------------------------- arbitration 8
 reg bgo = 1, drv = 0;

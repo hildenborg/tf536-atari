@@ -1,7 +1,7 @@
  
 cpldfit:  version K.31                              Xilinx Inc.
                                   Fitter Report
-Design Name: tf536atari                          Date: 11-26-2026,  4:41PM
+Design Name: tf536atari                          Date: 12- 5-2026,  1:04PM
 Device Used: XC95288XL-10-TQ144
 Fitting Status: Successful
 
@@ -9,7 +9,7 @@ Fitting Status: Successful
 
 Macrocells     Product Terms    Function Block   Registers      Pins           
 Used/Tot       Used/Tot         Inps Used/Tot    Used/Tot       Used/Tot       
-211/288 ( 73%) 458 /1440 ( 32%) 479/864 ( 55%)   202/288 ( 70%) 113/117 ( 97%)
+209/288 ( 73%) 456 /1440 ( 32%) 477/864 ( 55%)   200/288 ( 69%) 113/117 ( 97%)
 
 ** Function Block Resources **
 
@@ -26,13 +26,13 @@ FB8          18/18*      27/54       27/90       0/ 5
 FB9          18/18*      32/54       55/90       9/ 9*
 FB10          2/18       32/54        4/90       0/10
 FB11         18/18*      32/54       38/90       3/ 7
-FB12          6/18        6/54        6/90       0/ 6
+FB12          4/18        4/54        4/90       0/ 6
 FB13         15/18       32/54       36/90       4/ 6
 FB14         10/18       32/54       15/90       1/ 8
 FB15         18/18*      32/54       36/90       3/ 9
 FB16         18/18*      32/54       39/90       5/ 8
              -----       -----       -----      -----    
-            211/288     479/864     458/1440    63/117
+            209/288     477/864     456/1440    63/117
 
 * - Resource is exhausted
 
@@ -57,7 +57,7 @@ GSR           :    0           0    |
 
 ** Power Data **
 
-There are 211 macrocells in high performance mode (MCHP).
+There are 209 macrocells in high performance mode (MCHP).
 There are 0 macrocells in low power mode (MCLP).
 End of Mapped Resource Summary
 **************************  Errors and Warnings  ***************************
@@ -151,7 +151,7 @@ DSACK0              0     0     FB16_5  93   I/O     O       STD  FAST
 CLKCPU              1     1     FB16_6  94   I/O     O       STD  FAST RESET
 BR30                2     4     FB16_11 97   I/O     O       STD  SLOW 
 
-** 148 Buried Nodes **
+** 146 Buried Nodes **
 
 Signal              Total Total Loc     Pwr  Reg Init
 Name                Pts   Inps          Mode State
@@ -211,7 +211,7 @@ rcnt<10>            2     19    FB7_18  STD  RESET
 tgl                 1     2     FB8_1   STD  SET
 p_cpu               1     3     FB8_2   STD  RESET
 iw1                 1     1     FB8_3   STD  SET
-dt1                 1     1     FB8_4   STD  SET
+ds1                 1     1     FB8_4   STD  SET
 drv                 1     2     FB8_5   STD  RESET
 cd_0                1     1     FB8_6   STD  RESET
 c3                  1     1     FB8_7   STD  RESET
@@ -255,8 +255,6 @@ cap                 2     4     FB11_13 STD  RESET
 ec<3>               3     6     FB11_15 STD  RESET
 ec<1>               3     6     FB11_16 STD  RESET
 m_ack               4     13    FB11_18 STD  RESET
-ds2                 1     1     FB12_13 STD  SET
-ds1                 1     1     FB12_14 STD  SET
 cq2                 1     1     FB12_15 STD  SET
 cq1                 1     1     FB12_16 STD  SET
 c2                  1     1     FB12_17 STD  RESET
@@ -275,17 +273,17 @@ hicnt<2>            4     6     FB13_18 STD  RESET
 rlong               1     4     FB14_9  STD  RESET
 iw2                 1     1     FB14_11 STD  SET
 e1                  1     1     FB14_12 STD  RESET
-dt2                 1     1     FB14_13 STD  SET
+ds2                 1     1     FB14_13 STD  SET
 shen                2     4     FB14_14 STD  RESET
 sh512               2     4     FB14_15 STD  RESET
 rcnt<13>            2     22    FB14_16 STD  RESET
 rcnt<12>            2     21    FB14_17 STD  RESET
 rcnt<11>            2     20    FB14_18 STD  RESET
+vp2                 1     1     FB15_1  STD  SET
+tick2               1     1     FB15_2  STD  RESET
 
 Signal              Total Total Loc     Pwr  Reg Init
 Name                Pts   Inps          Mode State
-vp2                 1     1     FB15_1  STD  SET
-tick2               1     1     FB15_2  STD  RESET
 tc<8>               1     8     FB15_3  STD  RESET
 tc<7>               1     7     FB15_4  STD  RESET
 slow                1     3     FB15_5  STD  SET
@@ -768,7 +766,7 @@ Name                Pt      Pt    Pt  Pt               #    Type    Use
 tgl                   1       0     0   4     FB8_1         (b)     (b)
 p_cpu                 1       0     0   4     FB8_2   130   I/O     I
 iw1                   1       0     0   4     FB8_3   131   I/O     I
-dt1                   1       0     0   4     FB8_4         (b)     (b)
+ds1                   1       0     0   4     FB8_4         (b)     (b)
 drv                   1       0     0   4     FB8_5   132   I/O     I
 cd_0                  1       0     0   4     FB8_6         (b)     (b)
 c3                    1       0     0   4     FB8_7         (b)     (b)
@@ -792,7 +790,7 @@ Signals Used by Logic in Function Block
   5: A<19>             14: ba2               23: lock<1> 
   6: BG                15: bg1               24: slow 
   7: BG30              16: bg2               25: tgl 
-  8: DTACK             17: bgk               26: x1 
+  8: DS30              17: bgk               26: x1 
   9: FC<0>             18: c2                27: x2 
 
 Signal                        1         2         3         4 FB
@@ -800,7 +798,7 @@ Name                0----+----0----+----0----+----0----+----0 Inputs
 tgl                  .......................XX............... 2
 p_cpu                ........XXX............................. 3
 iw1                  ...........X............................ 1
-dt1                  .......X................................ 1
+ds1                  .......X................................ 1
 drv                  .....X.......X.......................... 2
 cd_0                 ...................X.................... 1
 c3                   .................X...................... 1
@@ -944,43 +942,43 @@ VMA                   3       0     0   2     FB11_17 70    I/O     O
 m_ack                 4       0     0   1     FB11_18       (b)     (b)
 
 Signals Used by Logic in Function Block
-  1: AS30              12: drv               23: rcnt<0> 
-  2: BGACK             13: dt2               24: rcnt<1> 
+  1: AS30              12: cd_0              23: rcnt<0> 
+  2: BGACK             13: drv               24: rcnt<1> 
   3: BUSEN             14: e1                25: rcnt<2> 
-  4: VMA               15: ec<0>             26: rcnt<3> 
-  5: as2               16: ec<1>             27: rcnt<4> 
-  6: as3               17: ec<2>             28: rcnt<5> 
-  7: bg2               18: ec<3>             29: rcnt<6> 
-  8: bg3               19: m_ack             30: rlong 
-  9: bh                20: m_s4              31: rst2 
- 10: br1               21: p_cpu             32: vp2 
- 11: cd_0              22: q1               
+  4: DTACK             15: ec<0>             26: rcnt<3> 
+  5: VMA               16: ec<1>             27: rcnt<4> 
+  6: as2               17: ec<2>             28: rcnt<5> 
+  7: as3               18: ec<3>             29: rcnt<6> 
+  8: bg2               19: m_ack             30: rlong 
+  9: bg3               20: m_s4              31: rst2 
+ 10: bh                21: p_cpu             32: vp2 
+ 11: br1               22: q1               
 
 Signal                        1         2         3         4 FB
 Name                0----+----0----+----0----+----0----+----0 Inputs
-ec<0>                ..........X..........X.................. 2
-rcnt<6>              ..........X...XXXX...XXXXXXXXXX......... 15
-rcnt<5>              ..........X...XXXX...XXXXXXX.XX......... 14
-rcnt<4>              ..........X...XXXX...XXXXXX..XX......... 13
-BG                   ..X.XXXXXX.............................. 7
-rcnt<3>              ..........X...XXXX...XXXXX...XX......... 12
-rcnt<2>              ..........X...XXXX...XXXX....XX......... 11
-rcnt<1>              ..........X...XXXX...XXX.....XX......... 10
-rcnt<0>              ..........X...XXXX...XX......XX......... 9
-m_av                 X.........X........XXX.........X........ 6
-ec<2>                ..........X...XX.....X.................. 4
+ec<0>                ...........X.........X.................. 2
+rcnt<6>              ...........X..XXXX...XXXXXXXXXX......... 15
+rcnt<5>              ...........X..XXXX...XXXXXXX.XX......... 14
+rcnt<4>              ...........X..XXXX...XXXXXX..XX......... 13
+BG                   ..X..XXXXXX............................. 7
+rcnt<3>              ...........X..XXXX...XXXXX...XX......... 12
+rcnt<2>              ...........X..XXXX...XXXX....XX......... 11
+rcnt<1>              ...........X..XXXX...XXX.....XX......... 10
+rcnt<0>              ...........X..XXXX...XX......XX......... 9
+m_av                 X..........X.......XXX.........X........ 6
+ec<2>                ...........X..XX.....X.................. 4
 e0                   ...............XXX...................... 3
-cap                  X.........X.......X..X.................. 4
+cap                  X..........X......X..X.................. 4
 E                    .............X.......................... 1
-ec<3>                ..........X...XXXX...X.................. 6
-ec<1>                ..........X...XXXX...X.................. 6
-VMA                  .X.X......XX..XXXX.XXX.........X........ 12
-m_ack                X..X......X.X.XXXXXXXX.........X........ 13
+ec<3>                ...........X..XXXX...X.................. 6
+ec<1>                ...........X..XXXX...X.................. 6
+VMA                  .X..X......XX.XXXX.XXX.........X........ 12
+m_ack                X..XX......X..XXXXXXXX.........X........ 13
                     0----+----1----+----2----+----3----+----4
                               0         0         0         0
 *********************************** FB12 ***********************************
-Number of function block inputs used/remaining:               6/48
-Number of signals used by logic mapping into function block:  6
+Number of function block inputs used/remaining:               4/50
+Number of signals used by logic mapping into function block:  4
 Signal              Total   Imp   Exp Unused  Loc     Pin   Pin     Pin
 Name                Pt      Pt    Pt  Pt               #    Type    Use
 (unused)              0       0     0   5     FB12_1        (b)     
@@ -995,24 +993,22 @@ Name                Pt      Pt    Pt  Pt               #    Type    Use
 (unused)              0       0     0   5     FB12_10 115   I/O     I
 (unused)              0       0     0   5     FB12_11       (b)     
 (unused)              0       0     0   5     FB12_12 116   I/O     I
-ds2                   1       0     0   4     FB12_13       (b)     (b)
-ds1                   1       0     0   4     FB12_14       (b)     (b)
+(unused)              0       0     0   5     FB12_13       (b)     
+(unused)              0       0     0   5     FB12_14       (b)     
 cq2                   1       0     0   4     FB12_15       (b)     (b)
 cq1                   1       0     0   4     FB12_16       (b)     (b)
 c2                    1       0     0   4     FB12_17       (b)     (b)
 c1                    1       0     0   4     FB12_18       (b)     (b)
 
 Signals Used by Logic in Function Block
-  1: CBREQ              3: DS30               5: cq1 
-  2: CLK7M_RAW          4: c1                 6: ds1 
+  1: CBREQ              3: c1                 4: cq1 
+  2: CLK7M_RAW        
 
 Signal                        1         2         3         4 FB
 Name                0----+----0----+----0----+----0----+----0 Inputs
-ds2                  .....X.................................. 1
-ds1                  ..X..................................... 1
-cq2                  ....X................................... 1
+cq2                  ...X.................................... 1
 cq1                  X....................................... 1
-c2                   ...X.................................... 1
+c2                   ..X..................................... 1
 c1                   .X...................................... 1
                     0----+----1----+----2----+----3----+----4
                               0         0         0         0
@@ -1089,7 +1085,7 @@ rlong                 1       0     0   4     FB14_9        (b)     (b)
 BGACK30               1       0     0   4     FB14_10 104   I/O     O
 iw2                   1       0     0   4     FB14_11 105   I/O     I
 e1                    1       0     0   4     FB14_12       (b)     (b)
-dt2                   1       0     0   4     FB14_13       (b)     (b)
+ds2                   1       0     0   4     FB14_13       (b)     (b)
 shen                  2       0     0   3     FB14_14 106   I/O     I
 sh512                 2       0     0   3     FB14_15 107   I/O     I
 rcnt<13>              2       0     0   3     FB14_16       (b)     (b)
@@ -1102,7 +1098,7 @@ Signals Used by Logic in Function Block
   3: D<16>.PIN         14: rcnt<0>           25: rcnt<7> 
   4: bgk               15: rcnt<10>          26: rcnt<8> 
   5: cd_0              16: rcnt<11>          27: rcnt<9> 
-  6: dt1               17: rcnt<12>          28: rlong 
+  6: ds1               17: rcnt<12>          28: rlong 
   7: e0                18: rcnt<13>          29: rst2 
   8: ec<0>             19: rcnt<1>           30: sh512 
   9: ec<1>             20: rcnt<2>           31: shen 
@@ -1115,7 +1111,7 @@ rlong                ................XX.......XX............. 4
 BGACK30              X..X.................................... 2
 iw2                  ...........X............................ 1
 e1                   ......X................................. 1
-dt2                  .....X.................................. 1
+ds2                  .....X.................................. 1
 shen                 ..X........................X..XX........ 4
 sh512                .X.........................X.X.X........ 4
 rcnt<13>             ....X..XXXX.XXXXXXXXXXXXXXXXX........... 22
@@ -1653,12 +1649,6 @@ ds1.D = DS30;
 ds2.D = ds1;
    ds2.CLK = CLK100M;	// GCK    
 
-dt1.D = DTACK;
-   dt1.CLK = CLK100M;	// GCK    
-
-dt2.D = dt1;
-   dt2.CLK = CLK100M;	// GCK    
-
 e0.D = ec<3>
 	# ec<1> & ec<2>;
    e0.CLK = CLK100M;	// GCK    
@@ -1855,7 +1845,7 @@ lock<1>.D = lock<0> & lock<1>
 	# !lock<0> & !cf & !lock<1> & c2 & c3;
    lock<1>.CLK = CLK100M;	// GCK    
 
-m_ack.T = m_s4 & !m_ack & cd_0 & !q1 & !dt2
+m_ack.T = m_s4 & !m_ack & !DTACK & cd_0 & !q1
 	# m_s4 & !m_ack & p_cpu & !vp2 & cd_0 & !q1
 	# !VMA & !ec<0> & !ec<1> & !ec<2> & ec<3> & m_s4 & 
 	!m_ack & cd_0 & !q1;

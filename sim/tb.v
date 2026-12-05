@@ -127,8 +127,14 @@ wire selv = iack ? (A[3:1]!=6) : (A[23:8]==16'hfffc);
 assign sdr = iack ? 16'h0042 : mbm[A[16:1]];
 assign cd[31:16] = (~bsen&RW) ? ((~as&~anyds) ? sdr : 16'hxxxx) : 16'hz;
 integer sdel=0, sc=0;
-always @(negedge sck) if(!as && !anyds && !selv && !(A[23:16]==8'hf7) && !nodt) begin if(sc>=sdel) #5 dtack = as; else sc=sc+1; end
+// dlt>0: DTACK only dlt ns before the next clock fall, like the STE's GSTMCU
+// for the DMA chip (20-25 ns). A 68000 takes it at that fall (setup 20 ns).
+real dlt=0, dltd=0; realtime tdt=0;
+always @(negedge sck) if(!as && !anyds && !selv && !(A[23:16]==8'hf7) && !nodt) begin
+  if(sc>=sdel) begin if(dlt>0) #(2*TSK-dlt) dtack = as; else #5 dtack = as; end else sc=sc+1; end
 always @(posedge as) begin sc=0; #10 dtack=1; end
+always @(negedge dtack) begin tdt=$realtime; dltd=dlt; end
+always @(posedge as) if(dltd>0 && !dtack && $realtime-tdt>dltd+2*TSK+60) fail("DTACK setup missed");
 always @(negedge as) if(selv) #60 if(!as) vpa=0;
 always @(posedge as) #10 vpa=1;
 reg u_=0,l_=0; always @(negedge uds) if(!RW)u_=1; always @(negedge lds) if(!RW) l_=1;
@@ -274,6 +280,15 @@ initial begin
  if(`FSV) for(i=0;i<40;i=i+1) begin // the socket releases BERR late
   fork rd(32'h00f70000); begin #(1000+i*3) xberr=1; wait(AS30); fork #(BH) xberr=0; begin exp(3); rd(32'h12010); exp(1); expw(mbm[16'h9008]); end join end join
  if(`FSV && BH>30 && ngr==0) fail("no grant while BERR held"); end
+ // DTACK late in the clock, as for the DMA chip: the cycle must end at the
+ // 68000's clock edge, or the DMA chip sees FCS one clock too long. Phase 0
+ // samples 10 ns earlier and needs about 30 ns, so it is not tested here.
+ test=22;
+ if(PHASE>0) for(j=0;j<2;j=j+1) begin dlt=j?15:20;
+  for(i=0;i<20;i=i+1) begin #(($random&127));
+   rd(32'h00012000+2*i); exp(1); expw(mbm[(32'h12000+2*i)>>1]);
+   wr(32'h00ff8604,16'h0008+i); exp(1); end end
+ dlt=0;
  test=4;
  for(i=0;i<25;i=i+1) begin #($random&1023);
   rd(32'hfffffc00); exp(1); if(!sawvma) fail("no VMA"); expw(mbm[16'hfe00]);

@@ -1,7 +1,7 @@
  
 cpldfit:  version K.31                              Xilinx Inc.
                                   Fitter Report
-Design Name: tf536atari                          Date: 11-25-2026,  8:56AM
+Design Name: tf536atari                          Date: 12- 5-2026,  1:03PM
 Device Used: XC95288XL-10-TQ144
 Fitting Status: Successful
 
@@ -9,7 +9,7 @@ Fitting Status: Successful
 
 Macrocells     Product Terms    Function Block   Registers      Pins           
 Used/Tot       Used/Tot         Inps Used/Tot    Used/Tot       Used/Tot       
-197/288 ( 68%) 384 /1440 ( 27%) 452/864 ( 52%)   174/288 ( 60%) 113/117 ( 97%)
+195/288 ( 68%) 382 /1440 ( 27%) 450/864 ( 52%)   172/288 ( 60%) 113/117 ( 97%)
 
 ** Function Block Resources **
 
@@ -24,7 +24,7 @@ FB6           2/18       32/54        6/90       0/ 8
 FB7          10/18       32/54       11/90       4/ 4*
 FB8           7/18       32/54       10/90       0/ 5
 FB9          18/18*      31/54       35/90       9/ 9*
-FB10          3/18        3/54        3/90       0/10
+FB10          1/18        1/54        1/90       0/10
 FB11         18/18*      32/54       37/90       3/ 7
 FB12          0/18        0/54        0/90       0/ 6
 FB13         18/18*      32/54       39/90       4/ 6
@@ -32,7 +32,7 @@ FB14         18/18*      32/54       28/90       1/ 8
 FB15         18/18*      32/54       25/90       3/ 9
 FB16          5/18       33/54       15/90       5/ 8
              -----       -----       -----      -----    
-            197/288     452/864     384/1440    63/117
+            195/288     450/864     382/1440    63/117
 
 * - Resource is exhausted
 
@@ -57,7 +57,7 @@ GSR           :    0           0    |
 
 ** Power Data **
 
-There are 197 macrocells in high performance mode (MCHP).
+There are 195 macrocells in high performance mode (MCHP).
 There are 0 macrocells in low power mode (MCLP).
 End of Mapped Resource Summary
 **************************  Errors and Warnings  ***************************
@@ -151,7 +151,7 @@ DSACK0              0     0     FB16_5  93   I/O     O       STD  FAST
 CLKCPU              5     8     FB16_6  94   I/O     O       STD  FAST RESET
 BR30                1     1     FB16_11 97   I/O     O       STD  SLOW 
 
-** 134 Buried Nodes **
+** 132 Buried Nodes **
 
 Signal              Total Total Loc     Pwr  Reg Init
 Name                Pts   Inps          Mode State
@@ -210,12 +210,12 @@ p_prot              1     14    FB7_11  STD  RESET
 p_ctl               1     16    FB7_13  STD  RESET
 iw2                 1     1     FB7_14  STD  SET
 iw1                 1     1     FB7_16  STD  SET
-dt2                 1     1     FB7_17  STD  SET
+ds2                 1     1     FB7_17  STD  SET
 p_ide               2     26    FB7_18  STD  RESET
 wcap                1     18    FB8_12  STD  RESET
-cd<1>               1     1     FB8_13  STD  RESET
-c2                  1     1     FB8_14  STD  RESET
-c1                  1     1     FB8_15  STD  RESET
+ds1                 1     1     FB8_13  STD  SET
+cd<1>               1     1     FB8_14  STD  RESET
+c2                  1     1     FB8_15  STD  RESET
 p_cperr             2     7     FB8_16  STD  RESET
 mbt                 2     4     FB8_17  STD  RESET
 ctl_oe              2     6     FB8_18  STD  RESET
@@ -228,9 +228,7 @@ hicnt<2>            3     5     FB9_13  STD  RESET
 hicnt<1>            3     5     FB9_15  STD  RESET
 m_uds               5     12    FB9_16  STD  RESET
 m_lds               5     12    FB9_18  STD  RESET
-e1                  1     1     FB10_16 STD  RESET
-dt1                 1     1     FB10_17 STD  SET
-cd<2>               1     1     FB10_18 STD  RESET
+e1                  1     1     FB10_18 STD  RESET
 rcnt<9>             2     18    FB11_1  STD  RESET
 rcnt<8>             2     17    FB11_2  STD  RESET
 rcnt<7>             2     16    FB11_3  STD  RESET
@@ -238,11 +236,11 @@ rcnt<6>             2     15    FB11_4  STD  RESET
 rcnt<5>             2     14    FB11_6  STD  RESET
 rcnt<4>             2     13    FB11_7  STD  RESET
 rcnt<3>             2     12    FB11_8  STD  RESET
+rcnt<2>             2     11    FB11_9  STD  RESET
+rcnt<1>             2     10    FB11_10 STD  RESET
 
 Signal              Total Total Loc     Pwr  Reg Init
 Name                Pts   Inps          Mode State
-rcnt<2>             2     11    FB11_9  STD  RESET
-rcnt<1>             2     10    FB11_10 STD  RESET
 rcnt<10>            2     19    FB11_11 STD  RESET
 rcnt<0>             2     9     FB11_12 STD  RESET
 ec<2>               2     4     FB11_13 STD  RESET
@@ -263,12 +261,12 @@ inum<0>             3     6     FB13_12 STD  RESET
 i_cas               3     5     FB13_13 STD  RESET
 inum<2>             4     7     FB13_16 STD  RESET
 inum<1>             4     7     FB13_18 STD  RESET
-ds2                 1     1     FB14_1  STD  SET
-ds1                 1     1     FB14_2  STD  SET
-cq2                 1     1     FB14_3  STD  SET
-cq1                 1     1     FB14_4  STD  SET
-cd_0                1     1     FB14_5  STD  RESET
-c3                  1     1     FB14_6  STD  RESET
+cq2                 1     1     FB14_1  STD  SET
+cq1                 1     1     FB14_2  STD  SET
+cd_0                1     1     FB14_3  STD  RESET
+cd<2>               1     1     FB14_4  STD  RESET
+c3                  1     1     FB14_5  STD  RESET
+c1                  1     1     FB14_6  STD  RESET
 bg3                 1     1     FB14_7  STD  SET
 bg2                 1     1     FB14_8  STD  SET
 bg1                 1     1     FB14_9  STD  SET
@@ -281,11 +279,11 @@ lock<0>             3     5     FB14_16 STD  RESET
 imin                3     14    FB14_17 STD  RESET
 iend                3     6     FB14_18 STD  RESET
 vp2                 1     1     FB15_1  STD  SET
+tick                1     9     FB15_2  STD  RESET
+tc<8>               1     8     FB15_3  STD  RESET
 
 Signal              Total Total Loc     Pwr  Reg Init
 Name                Pts   Inps          Mode State
-tick                1     9     FB15_2  STD  RESET
-tc<8>               1     8     FB15_3  STD  RESET
 tc<7>               1     7     FB15_4  STD  RESET
 tc<6>               1     6     FB15_5  STD  RESET
 tc<5>               1     5     FB15_6  STD  RESET
@@ -721,7 +719,7 @@ p_ctl                 1       0     0   4     FB7_13        (b)     (b)
 iw2                   1       0     0   4     FB7_14        (b)     (b)
 D<20>                 1       0     0   4     FB7_15  49    I/O     I/O
 iw1                   1       0     0   4     FB7_16        (b)     (b)
-dt2                   1       0     0   4     FB7_17        (b)     (b)
+ds2                   1       0     0   4     FB7_17        (b)     (b)
 p_ide                 2       0     0   3     FB7_18        (b)     (b)
 
 Signals Used by Logic in Function Block
@@ -733,7 +731,7 @@ Signals Used by Logic in Function Block
   6: A<14>             17: A<25>             28: D<16> 
   7: A<15>             18: A<26>             29: IDEWAIT 
   8: A<16>             19: A<27>             30: ctl_oe 
-  9: A<17>             20: A<28>             31: dt1 
+  9: A<17>             20: A<28>             31: ds1 
  10: A<18>             21: A<29>             32: iw1 
  11: A<19>             22: A<30>            
 
@@ -747,7 +745,7 @@ p_ctl                .......XXXXXXXXXXXXXXXX................. 16
 iw2                  ...............................X........ 1
 D<20>                X............................X.......... 2
 iw1                  ............................X........... 1
-dt2                  ..............................X......... 1
+ds2                  ..............................X......... 1
 p_ide                .XXXXXXXXXXXXXXXXXXXXXXXXXX............. 26
                     0----+----1----+----2----+----3----+----4
                               0         0         0         0
@@ -768,9 +766,9 @@ Name                Pt      Pt    Pt  Pt               #    Type    Use
 (unused)              0       0     0   5     FB8_10  134   I/O     I
 (unused)              0       0     0   5     FB8_11        (b)     
 wcap                  1       0     0   4     FB8_12        (b)     (b)
-cd<1>                 1       0     0   4     FB8_13        (b)     (b)
-c2                    1       0     0   4     FB8_14        (b)     (b)
-c1                    1       0     0   4     FB8_15        (b)     (b)
+ds1                   1       0     0   4     FB8_13        (b)     (b)
+cd<1>                 1       0     0   4     FB8_14        (b)     (b)
+c2                    1       0     0   4     FB8_15        (b)     (b)
 p_cperr               2       0     0   3     FB8_16        (b)     (b)
 mbt                   2       0     0   3     FB8_17        (b)     (b)
 ctl_oe                2       0     0   3     FB8_18        (b)     (b)
@@ -781,7 +779,7 @@ Signals Used by Logic in Function Block
   3: A<17>             14: D<29>.PIN         25: as3 
   4: A<18>             15: D<21>.PIN         26: c1 
   5: A<19>             16: D<22>.PIN         27: cd_0 
-  6: CLK7M_RAW         17: D<23>.PIN         28: ctl_rdy 
+  6: DS30              17: D<23>.PIN         28: ctl_rdy 
   7: FC<0>             18: D<24>.PIN         29: ds2 
   8: FC<1>             19: D<25>.PIN         30: mbt 
   9: FC<2>             20: D<30>.PIN         31: t_ctl 
@@ -791,9 +789,9 @@ Signals Used by Logic in Function Block
 Signal                        1         2         3         4 FB
 Name                0----+----0----+----0----+----0----+----0 Inputs
 wcap                 .........XXXXXXXXXXXXXXX...XX.X......... 18
+ds1                  .....X.................................. 1
 cd<1>                ..........................X............. 1
 c2                   .........................X.............. 1
-c1                   .....X.................................. 1
 p_cperr              .XXXX.XXX............................... 7
 mbt                  .......................XX....X.X........ 4
 ctl_oe               X....................XXX...X..X......... 6
@@ -859,8 +857,8 @@ m_lds                X..XX..X.X.XXX..........XX.X.X.......... 12
                     0----+----1----+----2----+----3----+----4
                               0         0         0         0
 *********************************** FB10 ***********************************
-Number of function block inputs used/remaining:               3/51
-Number of signals used by logic mapping into function block:  3
+Number of function block inputs used/remaining:               1/53
+Number of signals used by logic mapping into function block:  1
 Signal              Total   Imp   Exp Unused  Loc     Pin   Pin     Pin
 Name                Pt      Pt    Pt  Pt               #    Type    Use
 (unused)              0       0     0   5     FB10_1        (b)     
@@ -878,18 +876,16 @@ Name                Pt      Pt    Pt  Pt               #    Type    Use
 (unused)              0       0     0   5     FB10_13       (b)     
 (unused)              0       0     0   5     FB10_14 128   I/O     I
 (unused)              0       0     0   5     FB10_15       (b)     
-e1                    1       0     0   4     FB10_16       (b)     (b)
-dt1                   1       0     0   4     FB10_17 129   I/O     I
-cd<2>                 1       0     0   4     FB10_18       (b)     (b)
+(unused)              0       0     0   5     FB10_16       (b)     
+(unused)              0       0     0   5     FB10_17 129   I/O     I
+e1                    1       0     0   4     FB10_18       (b)     (b)
 
 Signals Used by Logic in Function Block
-  1: DTACK              2: cd<1>              3: e0 
+  1: e0               
 
 Signal                        1         2         3         4 FB
 Name                0----+----0----+----0----+----0----+----0 Inputs
-e1                   ..X..................................... 1
-dt1                  X....................................... 1
-cd<2>                .X...................................... 1
+e1                   X....................................... 1
                     0----+----1----+----2----+----3----+----4
                               0         0         0         0
 *********************************** FB11 ***********************************
@@ -1038,12 +1034,12 @@ Number of function block inputs used/remaining:               32/22
 Number of signals used by logic mapping into function block:  32
 Signal              Total   Imp   Exp Unused  Loc     Pin   Pin     Pin
 Name                Pt      Pt    Pt  Pt               #    Type    Use
-ds2                   1       0     0   4     FB14_1        (b)     (b)
-ds1                   1       0     0   4     FB14_2        (b)     (b)
-cq2                   1       0     0   4     FB14_3  100   I/O     I
-cq1                   1       0     0   4     FB14_4        (b)     (b)
-cd_0                  1       0     0   4     FB14_5  101   I/O     I
-c3                    1       0     0   4     FB14_6  102   I/O     I
+cq2                   1       0     0   4     FB14_1        (b)     (b)
+cq1                   1       0     0   4     FB14_2        (b)     (b)
+cd_0                  1       0     0   4     FB14_3  100   I/O     I
+cd<2>                 1       0     0   4     FB14_4        (b)     (b)
+c3                    1       0     0   4     FB14_5  101   I/O     I
+c1                    1       0     0   4     FB14_6  102   I/O     I
 bg3                   1       0     0   4     FB14_7        (b)     (b)
 bg2                   1       0     0   4     FB14_8  103   I/O     I
 bg1                   1       0     0   4     FB14_9        (b)     (b)
@@ -1060,24 +1056,24 @@ iend                  3       0     0   2     FB14_18       (b)     (b)
 Signals Used by Logic in Function Block
   1: A<2>              12: c2                23: ic<4> 
   2: A<3>              13: c3                24: ic<5> 
-  3: A<4>              14: cf                25: ic<6> 
-  4: A<5>              15: cq1               26: ic<7> 
-  5: BG30              16: ds1               27: iend 
+  3: A<4>              14: cd<1>             25: ic<6> 
+  4: A<5>              15: cf                26: ic<7> 
+  5: BG30              16: cq1               27: iend 
   6: BGACK             17: hc<0>             28: imin 
   7: CBREQ             18: hc<1>             29: iw2 
-  8: DS30              19: ic<0>             30: lock<0> 
+  8: CLK7M_RAW         19: ic<0>             30: lock<0> 
   9: ba1               20: ic<1>             31: lock<1> 
  10: bg1               21: ic<2>             32: t_ide 
  11: bg2               22: ic<3>            
 
 Signal                        1         2         3         4 FB
 Name                0----+----0----+----0----+----0----+----0 Inputs
-ds2                  ...............X........................ 1
-ds1                  .......X................................ 1
-cq2                  ..............X......................... 1
+cq2                  ...............X........................ 1
 cq1                  ......X................................. 1
-cd_0                 .............X.......................... 1
+cd_0                 ..............X......................... 1
+cd<2>                .............X.......................... 1
 c3                   ...........X............................ 1
+c1                   .......X................................ 1
 bg3                  ..........X............................. 1
 bg2                  .........X.............................. 1
 bg1                  ....X................................... 1
@@ -1085,9 +1081,9 @@ BGACK30              .....X.................................. 1
 ba2                  ........X............................... 1
 ba1                  .....X.................................. 1
 hc<1>                ................XX........X....X........ 4
-cf                   ...........XXX...............XX......... 5
-lock<1>              ...........XXX...............XX......... 5
-lock<0>              ...........XXX...............XX......... 5
+cf                   ...........XX.X..............XX......... 5
+lock<1>              ...........XX.X..............XX......... 5
+lock<0>              ...........XX.X..............XX......... 5
 imin                 XXXX..............XXXXXXXX.X...X........ 14
 iend                 ........................XXXXX..X........ 6
                     0----+----1----+----2----+----3----+----4
@@ -1176,24 +1172,24 @@ BR30                  1       0     0   4     FB16_11 97    I/O     O
 (unused)              0       0     0   5     FB16_18       (b)     
 
 Signals Used by Logic in Function Block
-  1: AS30              12: ba2               23: idt 
-  2: BR                13: cd<2>             24: ifin 
-  3: CIIN              14: cq2               25: m_s4 
-  4: CLKCPU            15: ctl_rdy           26: mbt 
-  5: DSACK1            16: dt2               27: q1 
-  6: STERM             17: ec<0>             28: rst2 
-  7: VMA               18: ec<1>             29: t_ctl 
-  8: as1               19: ec<2>             30: t_ide 
-  9: as2               20: ec<3>             31: tc<2> 
- 10: b<0>              21: fin               32: wdone 
- 11: b<1>              22: gap               33: z_xfer 
+  1: AS30              12: b<1>              23: idt 
+  2: BR                13: ba2               24: ifin 
+  3: CIIN              14: cd<2>             25: m_s4 
+  4: CLKCPU            15: cq2               26: mbt 
+  5: DSACK1            16: ctl_rdy           27: q1 
+  6: DTACK             17: ec<0>             28: rst2 
+  7: STERM             18: ec<1>             29: t_ctl 
+  8: VMA               19: ec<2>             30: t_ide 
+  9: as1               20: ec<3>             31: tc<2> 
+ 10: as2               21: fin               32: wdone 
+ 11: b<0>              22: gap               33: z_xfer 
 
 Signal                        1         2         3         4 FB
 Name                0----+----0----+----0----+----0----+----0 Inputs
-STERM                ..XX.X.XXXXX.X......XX...X.X...XX....... 15
-DSACK1               X...X.XXX...X.XXXXXX...XX.X.XX.......... 17
+STERM                ..XX..X.XXXXX.X.....XX...X.X...XX....... 15
+DSACK1               X...XX.XXX...X.XXXXX...XX.X.XX.......... 17
 DSACK0               ........................................ 0
-CLKCPU               ...X...X...X..........X..XXX..X......... 8
+CLKCPU               ...X....X...X.........X..XXX..X......... 8
 BR30                 .X...................................... 1
                     0----+----1----+----2----+----3----+----4
                               0         0         0         0
@@ -1395,7 +1391,7 @@ DSACK0 = Vcc;
 
 DSACK1.T = t_ide & !as2 & !as1 & ifin & DSACK1
 	# t_ctl & !as2 & !as1 & ctl_rdy & DSACK1
-	# m_s4 & cd<2> & !q1 & !dt2 & DSACK1
+	# m_s4 & cd<2> & !q1 & !DTACK & DSACK1
 	# !VMA & !ec<0> & !ec<1> & !ec<2> & ec<3> & m_s4 & 
 	cd<2> & !q1 & DSACK1;
    DSACK1.CLK = CLK100M;	// GCK
@@ -1552,12 +1548,6 @@ ds1.D = DS30;
 
 ds2.D = ds1;
    ds2.CLK = CLK100M;	// GCK    
-
-dt1.D = DTACK;
-   dt1.CLK = CLK100M;	// GCK    
-
-dt2.D = dt1;
-   dt2.CLK = CLK100M;	// GCK    
 
 e0.D = ec<3>
 	# ec<1> & ec<2>;

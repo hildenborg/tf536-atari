@@ -270,7 +270,11 @@ A CPU cycle not claimed by the card (section 4) becomes one 68000 cycle:
 - **Byte lanes:** UDS asserted when A0 = 0. LDS asserted unless it is a byte
   access (SIZ1 SIZ0 = 01) to an even address. (STD: 16-bit port rules.)
 - **Termination:** sample DTACK at the 68000's points, then assert DSACK1 alone
-  (16-bit port). DSACK0 is never asserted.
+  (16-bit port). DSACK0 is never asserted. DTACK must be recognised with no
+  more setup to the socket clock's fall than the 68000 needs (20 ns). (OBS:
+  the STE asserts DTACK for the DMA chip only 20-25 ns before the fall. If the
+  cycle runs one clock longer, the DMA chip sees FCS after its ACSI chip select
+  has ended and makes a second one, which breaks ACSI commands.)
 - DSACK must be negated after AS30 negates and before the CPU's next cycle
   samples it.
 - AS, UDS, LDS must go inactive after AS30 goes inactive, meeting 68000 hold
@@ -564,6 +568,7 @@ responders), an SDRAM model that rejects protocol errors, and an IDE model.
 | 19 | IORDY: short, 1 µs, stuck low | Extended, extended, ends |
 | 20 | Whole run | IPL never driven; D16–D31 only driven for the control register |
 | 21 | Phase options | All of the above at every phase offered |
+| 22 | DTACK 20 and 15 ns before the socket clock falls (phases 1-3) | The cycle ends at the 68000's clock edge, not one clock later |
 
 Then break the design on purpose (wrong bank, missing key check, no hold time,
 no reset limit) and confirm that a test fails for each.

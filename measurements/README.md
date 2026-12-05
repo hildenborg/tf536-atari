@@ -69,3 +69,30 @@ The Atari-Link counts six chip selects (three real, three extra) as a complete
 6-byte command, so it does not answer the fourth real byte. This matches the
 diagnostic log, where every command stops at byte 3 without an IRQ. Layout F
 probes the DMA chip's FCS input to find where the extra select comes from.
+
+## F-std1-acsidbg.sr: DMA chip select and DTACK (2026-12-05)
+
+Same setup and diagnostic EmuTOS as E-std1-acsidbg.sr, firmware phase 1 as
+it was before the DTACK fix. Layout F of [PROBES.md](PROBES.md), 200 MHz,
+threshold 1.4 V, trigger HDCS falling, armed during the countdown, 50 ms.
+
+The same four real and four extra ACSI chip selects appear (HDCS at the DMA
+chip, 245-250 ns and 75-250 ns). What the DMA chip sees:
+
+- FCS goes low once per register write and rises 15-20 ns after AS. So the
+  GSTMCU does not select the DMA chip twice.
+- The extra HDCS starts about 20 ns after the first CLK8 rising edge after AS
+  rises, 60-65 ns after AS. In byte 1, R/W and the address still hold
+  `$FF8604` then, so the 68030 moving on is not the cause.
+- On DMA-chip cycles the GSTMCU asserts DTACK only 20-25 ns before a CLK8
+  falling edge. On the other socket cycles in the capture (about 60,000) it is
+  80-100 ns before. A 68000 needs 20 ns.
+- On 11 of the 12 DMA-chip cycles, the card took DTACK one falling edge late,
+  so AS and FCS stayed low one CLK8 period longer than with a 68000. The DMA
+  chip, still seeing FCS on the clock edge after its HDCS had ended, started a
+  second access.
+
+The firmware sampled DTACK through two flip-flops at a point 10 ns before the
+socket clock fall, which needs about 30 ns of setup. It now takes DTACK
+straight from the pin (specification section 6.1, bench test 22). With that
+change the ROM EmuTOS finds the Atari-Link ACSI disk and boots from it.
