@@ -96,3 +96,21 @@ The firmware sampled DTACK through two flip-flops at a point 10 ns before the
 socket clock fall, which needs about 30 ns of setup. It now takes DTACK
 straight from the pin (specification section 6.1, bench test 22). With that
 change the ROM EmuTOS finds the Atari-Link ACSI disk and boots from it.
+
+## F-std2-acsidbg.sr: phase 2 with the DTACK fix (2026-12-05)
+
+Same probes (layout F), diagnostic EmuTOS and settings as F-std1-acsidbg.sr,
+with firmware phase 2 including the DTACK fix. EmuTOS finds no ACSI disk with
+phase 2; phase 1 works.
+
+- DTACK is now taken on the first edge: on all 16 DMA-chip cycles the GSTMCU
+  asserts it 20 ns before a CLK8 falling edge, and AS rises after that edge.
+- AS rises 30-35 ns after the CLK8 fall (about 10 ns later than phase 1), and
+  FCS 15 ns after AS. So FCS rises only 15-20 ns before the next CLK8 rise.
+- The first command byte got an extra HDCS (at 730 ns, 20 ns after the second
+  CLK8 rise after AS), with the same FCS timing as the five bytes that did
+  not. The DMA chip's sample of FCS at that rise is marginal. One extra chip
+  select is enough to put Atari-Link out of step with the command.
+
+So the phase option also sets how close the end of a DMA-chip cycle comes to
+the DMA chip's clock edge. Phase 1 is the setting for this machine.
