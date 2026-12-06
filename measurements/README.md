@@ -114,3 +114,40 @@ phase 2; phase 1 works.
 
 So the phase option also sets how close the end of a DMA-chip cycle comes to
 the DMA chip's clock edge. Phase 1 is the setting for this machine.
+
+## B-fs1-berrtest.sr: bus errors at full speed (2026-12-06)
+
+Full-speed firmware phase 1 with the STERM fix, BERRTEST.PRG looping on a bus
+error. Probe layout B, 200 MHz, threshold 1.4 V, trigger BERR falling, 50 ms.
+Two more captures of the same run gave the same figures.
+
+1300 bus errors, none with a fault:
+
+- BERR is low for 120-155 ns.
+- BR30 falls 5-10 ns after BERR, stays low until BERR is high and rises 5-25
+  ns after it. AS30 rises 60-75 ns before BERR does.
+- The CPU grants the bus (BG30 low) while BR30 is held and takes it back
+  after BR30 rises. It starts no new cycle while BERR is low.
+- BG to the socket never falls.
+
+## B-fs1-dma.sr: DMA bus arbitration at full speed (2026-12-06)
+
+Same firmware, probes and settings as B-fs1-berrtest.sr, trigger BR falling,
+52 ms of disk DMA. Two more captures gave the same figures.
+
+5925 DMA requests (BR low 280 ns or longer), none with a fault:
+
+- BR30 follows BR in 5-15 ns, and the CPU answers with BG30 40-125 ns later.
+- The card passes BG to the socket 40-820 ns after BG30, always with socket
+  AS and AS30 high (AS30 for at least 40 ns) and the card's bus buffers off.
+- BGACK is low for about 4 us per burst (8 us for two bursts back to back).
+  BGACK30 follows it in 5-10 ns, and the buffers stay off throughout.
+- The first socket cycle starts 310-330 ns after BGACK rises.
+
+BG30 falls twice per request (11850 times). The DMA chip asserts BGACK while
+BR is still low, so the 68030 negates BG30 and then asserts it again for
+40-100 ns until BR rises. When the DMA chip releases BR, the line often
+bounces low again for 5-10 ns. With the disk-activity noise (bursts of
+5-10 ns glitches on many channels at once, seen before), 1303 BR pulses are
+shorter than 100 ns. BG to the socket falls exactly 5925 times, once per real
+request: the socket gets the bus only while it asks for it.
