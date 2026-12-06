@@ -397,6 +397,10 @@ that software detects "no FPU" (a line-F exception follows). No motherboard AS.
 
   Entries are DQM numbers to unmask (STD). Reads enable all lanes.
 - A write must not use data before DS30 falls.
+- STERM must stay asserted after the CLKCPU rise at which the CPU samples it
+  (hold), until CLKCPU falls again. OBS: the full-speed variant once released
+  it at that rise; the first cacheable SDRAM read after EmuTOS enabled the
+  caches then hung the CPU.
 
 ### 9.3 Burst reads (REQ)
 
@@ -569,6 +573,7 @@ responders), an SDRAM model that rejects protocol errors, and an IDE model.
 | 20 | Whole run | IPL never driven; D16–D31 only driven for the control register |
 | 21 | Phase options | All of the above at every phase offered |
 | 22 | DTACK 20 and 15 ns before the socket clock falls (phases 1-3) | The cycle ends at the 68000's clock edge, not one clock later |
+| 23 | SDRAM burst straight after a socket read or write | Four correct longwords; STERM still asserted 3 ns after every CLKCPU rise that samples it (whole run) |
 
 Then break the design on purpose (wrong bank, missing key check, no hold time,
 no reset limit) and confirm that a test fails for each.

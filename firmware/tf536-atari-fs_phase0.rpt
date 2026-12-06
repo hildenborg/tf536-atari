@@ -1,7 +1,7 @@
  
 cpldfit:  version K.31                              Xilinx Inc.
                                   Fitter Report
-Design Name: tf536atari                          Date: 12- 5-2026,  1:04PM
+Design Name: tf536atari                          Date: 12- 6-2026, 10:10AM
 Device Used: XC95288XL-10-TQ144
 Fitting Status: Successful
 
@@ -1520,14 +1520,14 @@ RAMOE.D = Gnd;
 	# CIIN & !rq & rst2 & ready & z_idle;
    RAS.CLK = CLK100M;	// GCK    
 
-!STERM.D = CLKCPU & z_xfer & !STERM
+!STERM.D = !CLKCPU & z_xfer & !STERM
 	# z_xfer & !tgl & !STERM
 	# CIIN & wdone & !fin & CLKCPU & z_xfer & !as2 & 
-	tgl & !as1 & !cq2
+	tgl & !as1 & !cq2 & STERM
 	# CIIN & wdone & !fin & CLKCPU & z_xfer & !as2 & 
-	tgl & !as1 & gap
+	tgl & !as1 & gap & STERM
 	# CIIN & !b<0> & wdone & !b<1> & !fin & CLKCPU & 
-	z_xfer & !as2 & tgl & !as1;
+	z_xfer & !as2 & tgl & !as1 & STERM;
    STERM.CLK = CLK100M;	// GCK    
 
 !UDS = !AS30 & m_ds & p_u;

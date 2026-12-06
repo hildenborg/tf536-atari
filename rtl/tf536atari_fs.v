@@ -383,7 +383,10 @@ always @(posedge clk) begin
         wdone <= 0; fin <= 0; gap <= 0; b <= 0; st <= 0;
     end else begin
         if (wr_go | RW30) wdone <= 1;
-        st  <= launch | (st & ~crise);
+        // STERM stays until CLKCPU falls again, 10 ns after the rise at which
+        // the CPU samples it, as in the standard design: released at that
+        // rise, it gave the 68030 no hold time and a read could hang.
+        st  <= launch | (st & ~cfall);
         gap <= ~st & ~first & (gap | slot);
         if (st & crise) begin        // the CPU is sampling STERM
             if ((first & ~cb) | (b == 3)) fin <= 1; else b <= b + 2'd1;

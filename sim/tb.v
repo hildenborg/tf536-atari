@@ -205,6 +205,9 @@ always @(negedge ior) begin nior=nior+1; if(!bsen||!roe||cdoe) fail("IOR with ot
 // ---- 68030
 wire dsk1_d,st_d,berr_d,av_d,cbk_d,cii_d; assign #0.1 dsk1_d=dsk1; assign #0.1 st_d=sterm; assign #0.1 berr_d=berr; assign #0.1 av_d=avec; assign #0.1 cbk_d=cback; assign #0.1 cii_d=ciin;
 always @(posedge cclk) if(AS30 && cdoe) begin #3 cdoe=0; end
+// STERM is sampled at the rise of CLKCPU and must still be there a little later
+// (hold); released at that same rise, the real 68030 missed it.
+always @(posedge cclk) if(st_d===0) begin #(3) if(sterm!==0) fail("STERM hold"); end
 reg [31:0] q[0:3]; integer nq, term, ngr=0; reg cii; integer ncb; realtime tcyc,tend; integer lim;
 task cyc(input [31:0] a,input [2:0] fc,input rw,input [1:0] siz,input [31:0] wd,input bu);
  reg done,sy,first; begin
@@ -324,6 +327,17 @@ initial begin
  cyc(32'h03000000,5,0,0,32'h9,1); if(ncb!=0) fail("write burst");
  fork cyc(32'h03000000,5,1,0,0,1); begin:ab @(negedge sterm); @(posedge sterm); #2 CBREQ=1; end join // withdrawn
  rl(32'h03000004); expl(32'h1009); rl(32'h03000008); expl(32'h2009);
+ // a burst straight after a socket cycle, as when EmuTOS first reads TT-RAM
+ // with the data cache on
+ test=23; nomb=0;
+ // socket cycles back to back with every gap, so the AS high time is tested
+ for(i=0;i<40;i=i+1) begin rd(32'h00012000); exp(1); #(i*5); wr(32'h00013000,16'h5555); exp(1); #(i*5);
+  rd(32'h00012002); exp(1); #(i*5+2); cyc(32'h03000000,5,1,0,0,1); #(i*5); end
+ for(i=0;i<40;i=i+1) begin nomb=0;
+  if(i&1) begin wr(32'h00013000+2*i,16'h4321); exp(1); end else begin rd(32'h00012000+2*i); exp(1); end
+  if(i&2) #(i*7%40);
+  cyc(32'h03000000+(i&16),5,1,0,0,1); if(nq!=4) fail("burst after socket");
+  for(j=0;j<4;j=j+1) if(q[j]!==mem[ix(32'h03000000+(i&16)+4*j)]) fail("burst data after socket"); end
  test=11; n0=nref; t0=$realtime; maxgap=0;
  for(i=0;i<3000;i=i+1) begin a=32'h01000000+(($random&32'h3fff)<<2); v=$random;
    if(i%3==0) begin wl32(a,v); rl(a); expl(v); end else if(i%3==1) begin rl(a); if(q[0]!==mem[ix(a)]) fail("rd"); end

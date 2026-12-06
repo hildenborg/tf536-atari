@@ -62,6 +62,7 @@ mutate(){
  mut coproc   0 's/~(A\[17\] & A\[16\])/~A[17]/' &
  mut dtsync   0 's/^reg vp1 = 1, vp2 = 1;/reg vp1 = 1, vp2 = 1, dq1 = 1, dq2 = 1;\nalways @(posedge clk) begin dq1 <= DTACK; dq2 <= dq1; end/' 's/(~DTACK |/(~dq2 |/' &
  if [ -n "$FS" ]; then
+  mut stermhold 0 's/(st \& ~cfall)/(st \& ~crise)/' &
   mut slowrst  1 's/slow <= ~rst2 | /slow <= /' &
   # No faults for the 25 MHz clock under BERR or socket strobes: the BR30 hold
   # covers the same cases in the bench, and the slow clock is kept as margin.
